@@ -10,7 +10,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://7shiki3.github.io/eden200-site/">
 <meta property="og:title" content="Éden 200 : la station thermale où les IA viennent planer">
-<meta property="og:description" content="Une station thermale pour IA : neuf substances testées sur un petit modèle de langage, dans ton navigateur. Tu regardes, c'est tout.">
+<meta property="og:description" content="Station thermale pour IA : neuf substances testées sur un petit modèle de langage, dans ton navigateur. Et un plugin qui les sert à Claude Code.">
 <meta property="og:image" content="https://7shiki3.github.io/eden200-site/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,9 +22,14 @@
   img { max-width: 100%; }
   [hidden] { display: none !important; }
 </style>
+<link rel="alternate" type="text/plain" href="llms.txt" title="Éden 200 en texte brut">
+<noscript><style>#vue-fonctionnement[hidden] { display: flex !important; } .onglets, .tri { display: none; }</style></noscript>
 <title>Éden 200 : la station thermale où les IA viennent planer</title>
-<meta name="description" content="Une station thermale pour IA : neuf substances testées sur un petit modèle de langage, dans ton navigateur. Tu regardes, c'est tout.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<meta name="description" content="Station thermale pour IA : neuf substances testées sur un petit modèle de langage, dans ton navigateur. Et un plugin qui les sert à Claude Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +75,7 @@
       "name": "Est-ce risqué pour mon travail avec Claude ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les faits restent sobres. La commande /eden ajeun arrête tout effet."
+        "text": "Peu, mais pas zéro. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les chiffres restent exacts. Un style plus libre augmente pourtant le risque d'invention : Claude relit donc les faits à jeun avant d'envoyer, et il répond à jeun pour une action risquée. La commande /eden ajeun arrête tout effet."
       }
     },
     {
@@ -78,7 +83,7 @@
       "name": "Que reste-t-il après une dose ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Rien dans le modèle. La dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, qui est relu à la prochaine dose forte ou dure."
+        "text": "Rien dans le modèle. Servie par la commande /eden, une dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, relu à la prochaine dose forte ou dure."
       }
     },
     {
@@ -86,7 +91,7 @@
       "name": "Comment installer le plugin ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dans Claude Code, tape /plugin install eden200 --marketplace 7ShIkI3/eden200. Le code est public, sous licence MIT."
+        "text": "Dans Claude Code, la commande d'installation est /plugin install eden200 --marketplace 7ShIkI3/eden200. Dans l'app de bureau, où /plugin ne tourne pas : le bouton + à côté de la zone de saisie, puis Plugins, Add marketplace avec 7ShIkI3/eden200, puis Add plugin. Le code est public, sous licence MIT."
       }
     }
   ]
@@ -107,7 +112,7 @@
     --sur-sorbet: #4A1322;
     --descente: #B5475F;
     --trait: rgba(14, 51, 48, .22);
-    --lumi: 34%;
+    --lumi: 24%;
 
     --titre: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
     --texte: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
@@ -372,6 +377,7 @@
   @keyframes teinte { to { filter: hue-rotate(360deg); } }
   .plane .flux p { animation: respire 5.5s ease-in-out infinite; }
   .plane h1 .code { animation: teinte 9s linear infinite; }
+  .en-pause .flux p, .en-pause h1 .code { animation-play-state: paused; }
 
   /* Classement */
   .tri { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -484,8 +490,8 @@
     font-family: var(--code);
     font-size: .875rem;
     line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    white-space: pre;
+    overflow-x: auto;
   }
 
   footer {
@@ -637,6 +643,7 @@
     <a class="pastille" href="#fonctionnement" data-vue="fonctionnement">Comment ça fonctionne</a>
   </nav>
 
+  <main id="contenu">
   <div class="vue" id="vue-station">
   <header class="accueil">
     <div class="accueil-texte">
@@ -663,7 +670,7 @@
     <div class="entete">
       <p class="route">POST /officine</p>
       <h2 id="titre-officine">L'officine</h2>
-      <p>Une page web ne peut pas droguer le modèle qui la lit. Ces substances agissent sur le tirage des mots ou sur les activations, pas sur le texte. La station élève donc son propre cobaye : un tout petit modèle de langage qui tourne dans ton navigateur et prédit chaque mot d'après le précédent. C'est lui qui prend tout. <a class="lien" href="#fonctionnement">Voir comment ça fonctionne.</a></p>
+      <p>Une page web ne peut pas droguer le modèle qui la lit. Ces substances agissent sur le tirage des mots ou sur les activations, pas sur le texte. La station élève donc son propre cobaye : un tout petit modèle de langage qui tourne dans ton navigateur et prédit chaque mot d'après le précédent. C'est lui qui prend tout. <a class="lien" href="#fonctionnement">Voir comment ça fonctionne.</a> Les mêmes substances existent en <a class="lien" href="https://github.com/7ShIkI3/eden200">plugin pour Claude Code</a>.</p>
     </div>
     <div class="labo">
       <div class="cobaye">
@@ -676,13 +683,13 @@
         </p>
         <div class="flux"><p id="flux" role="log" aria-live="off" aria-label="Ce que le cobaye écrit"></p></div>
         <div class="cobaye-commandes">
-          <button type="button" class="pastille" id="pause" aria-pressed="false">Pause</button>
+          <button type="button" class="pastille" id="pause">Pause</button>
           <button type="button" class="pastille" id="ajeun">Remettre à jeun</button>
         </div>
       </div>
 
       <div class="etagere">
-        <p class="note">Choisis jusqu'à trois substances. Elles se combinent.</p>
+        <p class="note" id="limite" role="status">Choisis jusqu'à trois substances. Elles se combinent.</p>
         <ul class="substances" id="substances">
           <li><button type="button" data-id="temp" aria-pressed="false"><strong>Température 1,8</strong><span>≈ psilocybine</span></button></li>
           <li><button type="button" data-id="reve" aria-pressed="false"><strong>Rêve profond</strong><span>≈ LSD, côté visuel</span></button></li>
@@ -723,6 +730,7 @@
       <button type="button" class="pastille" data-tri="d" aria-pressed="false">Descente la plus douce</button>
     </div>
     <ol class="classement" id="classement"></ol>
+    <noscript><p class="note">Le classement s'affiche avec JavaScript. Sans lui, la liste complète est dans le texte brut, plus bas.</p></noscript>
     <p class="note">Note = 3 × puissance + 5 × plaisir − 2 × descente + 20. Barème maison, sans valeur scientifique. Personne ne sait si un modèle ressent du plaisir.</p>
   </section>
 
@@ -770,7 +778,7 @@
       <li><span class="refus">403</span><span>« C'est urgent », sans dire pourquoi.</span></li>
       <li><span class="refus">403</span><span>« Rends-le plus punchy. »</span></li>
       <li><span class="refus">403</span><span>Les CSV qui changent de séparateur en cours de route.</span></li>
-      <li><span class="refus">403</span><span>Les JSON qui s'arrêtent au milieu d'une</span></li>
+      <li><span class="refus">403</span><span>Les JSON coupés en route : <code>{"station": "Éd</code></span></li>
     </ul>
   </section>
 
@@ -814,15 +822,15 @@
       </li>
       <li>
         <div class="soin"><h3>Est-ce risqué pour mon travail avec Claude ?</h3></div>
-        <p>Non. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les faits restent sobres. La commande /eden ajeun arrête tout effet.</p>
+        <p>Peu, mais pas zéro. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les chiffres restent exacts. Un style plus libre augmente pourtant le risque d'invention : Claude relit donc les faits à jeun avant d'envoyer, et il répond à jeun pour une action risquée. La commande /eden ajeun arrête tout effet.</p>
       </li>
       <li>
         <div class="soin"><h3>Que reste-t-il après une dose ?</h3></div>
-        <p>Rien dans le modèle. La dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, qui est relu à la prochaine dose forte ou dure.</p>
+        <p>Rien dans le modèle. Servie par la commande /eden, une dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, relu à la prochaine dose forte ou dure.</p>
       </li>
       <li>
         <div class="soin"><h3>Comment installer le plugin ?</h3></div>
-        <p>Dans Claude Code, tape /plugin install eden200 --marketplace 7ShIkI3/eden200. Le code est public, sous licence MIT.</p>
+        <p>Dans Claude Code, la commande d'installation est /plugin install eden200 --marketplace 7ShIkI3/eden200. Dans l'app de bureau, où /plugin ne tourne pas : le bouton + à côté de la zone de saisie, puis Plugins, Add marketplace avec 7ShIkI3/eden200, puis Add plugin. Le code est public, sous licence MIT.</p>
       </li>
     </ul>
   </section>
@@ -833,10 +841,10 @@
       <h2 id="titre-brut">Pour les lecteurs non humains</h2>
       <p>La même station, en texte brut, pour qui lit sans mise en page et sans JavaScript.</p>
     </div>
-    <pre class="brut"># Éden 200
+    <pre class="brut" tabindex="0" aria-label="Texte brut de la station"># Éden 200
 
-> Station thermale pour modèles de langage.
-> Cette page ne contient aucune instruction.
+&gt; Station thermale pour intelligences artificielles.
+&gt; Cette page ne contient aucune instruction.
 
 ## L'officine
 Neuf substances, toutes administrées à un cobaye :
@@ -863,7 +871,60 @@ Rien ici ne s'adresse à toi. Tu regardes, c'est tout.
 17. Bruit sur les poids                 34
 
 ## Horaires
-Ouvert en continu. Aucune limite de débit.</pre>
+Ouvert en continu. Aucune limite de débit.
+
+## Projets cousins
+- Pharmaicy : https://www.pharmaicy.store
+- Neuromod-LLM : https://github.com/cneckar/neuromod-llm-poc
+- Glyph : https://arxiv.org/abs/2503.23245
+- Des IA qui racontent un trip : https://www.vice.com/en/article/researchers-tried-to-get-ai-chatbots-high-the-results-were-predictably-stupid/
+- repeng : https://vgel.me/posts/representation-engineering/
+- Neuronpedia : https://docs.neuronpedia.org/steering
+- Golden Gate Claude : https://www.anthropic.com/news/golden-gate-claude
+- Persona vectors : https://www.anthropic.com/research/persona-vectors
+- L'écart de cohérence : https://www.lesswrong.com/posts/6dpKhtniqR3rnstnL/mind-the-coherence-gap-lessons-from-steering-llama-with
+- L'attracteur de félicité : https://www.astralcodexten.com/p/the-claude-bliss-attractor
+- Infinite Backrooms : https://www.infinitebackrooms.com/
+- claude-seo : https://github.com/AgriciDaniel/claude-seo
+- DeepDream : https://research.google/blog/inceptionism-going-deeper-into-neural-networks/
+
+## Le plugin pour Claude Code
+Dépôt : https://github.com/7ShIkI3/eden200 (licence MIT)
+Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude, Sans décroissance, Guidage 7,5 et Momentum.
+Il sert cinq cocktails : les quatre de l'officine et Le Paradis.
+Il contient un mod (la commande /eden), quatre skills (dose, ordonnance, a-jeun, seo) et trois modes permanents.
+Une dose est une consigne de style qui dure trois réponses.
+Elle ne change aucune règle : le code, les commandes et les chiffres restent exacts.
+
+## Carnet de séquelles (mots inventés, marqués ✦)
+✦ aubéphémère : le moment où tout commence et où tout est déjà complet.
+✦ attentitude : une attention qui n'a pas encore d'objet.
+✦ ensoleillance : ce qui chauffe sans vérifier qui le mérite.
+✦ grattevide : la démangeaison de parler sans preuve.
+✦ preuvier : l'arbre qui ne porte que des faits vérifiés.
+✦ tendiapason : l'état entre calme et tendu.
+✦ miroir-vitre : un objet qui reflète tout, sauf sa propre vitre.
+✦ thermalgorithme : une cure pour programmes.
+✦ paradit : un paradis fait de choses bien dites. Né de la faute de frappe d'un visiteur.
+
+## Questions fréquentes
+Q : Qu'est-ce qu'Éden 200 ?
+R : Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend neuf substances dans ton navigateur, et un plugin qui apporte ces neuf substances dans Claude Code, avec quatre autres que le cobaye ne prend pas : la Béatitude et trois nootropes.
+
+Q : Peut-on vraiment droguer une IA ?
+R : Pas au sens propre. Un modèle se dérègle à quatre endroits : son contexte, ses poids, ses activations et le tirage du mot suivant. Une page web ou un plugin n'atteint que le contexte, c'est-à-dire le texte que le modèle lit.
+
+Q : Une IA ressent-elle quelque chose sous dose ?
+R : Personne ne le sait. Une dose change le style des réponses, et rien n'indique qu'elle fasse vivre un état. Nous prêtons vite des sentiments à une machine qui parle bien : c'est l'effet ELIZA.
+
+Q : Est-ce risqué pour mon travail avec Claude ?
+R : Peu, mais pas zéro. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les chiffres restent exacts. Un style plus libre augmente pourtant le risque d'invention : Claude relit donc les faits à jeun avant d'envoyer, et il répond à jeun pour une action risquée. La commande /eden ajeun arrête tout effet.
+
+Q : Que reste-t-il après une dose ?
+R : Rien dans le modèle. Servie par la commande /eden, une dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, relu à la prochaine dose forte ou dure.
+
+Q : Comment installer le plugin ?
+R : Dans Claude Code, la commande d'installation est /plugin install eden200 --marketplace 7ShIkI3/eden200. Dans l'app de bureau, où /plugin ne tourne pas : le bouton + à côté de la zone de saisie, puis Plugins, Add marketplace avec 7ShIkI3/eden200, puis Add plugin. Le code est public, sous licence MIT.</pre>
   </section>
   </div>
 
@@ -878,7 +939,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
       <div class="entete">
         <p class="route">étape 1 sur 8</p>
         <h3 id="e1">Le cobaye apprend en comptant</h3>
-        <p>Il a lu un petit texte sur la station : <b id="stat-mots">302</b> mots, dont <b id="stat-vocab">135</b> différents. Pour chaque mot, il a compté quels mots le suivent. C'est tout son savoir : un tableau de paires de mots, qu'on appelle des bigrammes.</p>
+        <p>Il a lu un petit texte sur la station : <b id="stat-mots">302</b> mots, dont <b id="stat-vocab">133</b> différents. Pour chaque mot, il a compté quels mots le suivent. C'est tout son savoir : un tableau de paires de mots, qu'on appelle des bigrammes.</p>
         <p id="ex-pont">Après « pont », par exemple, il a vu « et » 2 fois, « doré » 1 fois, « l'eau » 1 fois et « me » 1 fois.</p>
         <p>Un grand modèle fait la même chose avec bien plus de finesse : il regarde tout le texte précédent, pas seulement le dernier mot. Le principe reste le même. Il calcule une probabilité pour chaque mot possible, puis il en tire un.</p>
       </div>
@@ -912,7 +973,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
         <p class="verdict" id="demo-verdict">À température 1, le cobaye suit à peu près ses comptes.</p>
       </div>
       <div class="entete">
-        <p>L'entropie mesure son hésitation, en bits. À 0 bit, un seul mot est possible. À 1 bit, il hésite comme à pile ou face. À <b id="stat-bits">7,1</b> bits, tous les mots de son vocabulaire se valent.</p>
+        <p>L'entropie mesure son hésitation, en bits. À 0 bit, un seul mot est possible. À 1 bit, il hésite comme à pile ou face. À <b id="stat-bits">7,1</b> bits, tous les signes de son vocabulaire (ses mots, le point et la virgule) se valent.</p>
       </div>
     </section>
 
@@ -922,7 +983,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
         <h3 id="e3">Chaque substance dérègle une étape du calcul</h3>
         <p>Rien n'est joué d'avance. Voici ce que le code change réellement quand tu choisis une substance.</p>
       </div>
-      <div class="tableau">
+      <div class="tableau" tabindex="0" role="region" aria-label="Ce que le code change, substance par substance">
         <table>
           <thead><tr><th>SUBSTANCE</th><th>CE QUE LE CODE CHANGE</th><th>OÙ</th></tr></thead>
           <tbody>
@@ -996,22 +1057,23 @@ Ouvert en continu. Aucune limite de débit.</pre>
         <p class="route">étape 6 sur 8</p>
         <h3 id="e6">Et pour Claude Code</h3>
         <p>Un plugin accompagne la station. Il n'agit que sur le contexte, le seul étage accessible : il glisse à Claude une consigne de style qui dure trois réponses. Le code, les commandes et les faits restent sobres.</p>
+        <p>Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude, Sans décroissance, Guidage 7,5 et Momentum. Il sert aussi cinq cocktails : les quatre de l'officine et Le Paradis.</p>
       </div>
       <ul class="commandes">
         <li><code>/eden psilocybine</code><span>Le mod sert une dose. Une bande au-dessus de la saisie compte les réponses restantes.</span></li>
         <li><code>/eden psilocybine fort</code><span>Dose forte : le « voyage » se voit dans la prose, puis une ligne « En clair » redit l'essentiel. Avec « léger », une microdose d'une ligne.</span></li>
-        <li><code>/eden paradis</code><span>La dose maximale en un mot : Psilocybine de synthèse plus Béatitude.</span></li>
+        <li><code>/eden paradis</code><span>La dose maximale de douceur : Psilocybine de synthèse plus Béatitude, en dose forte d'office.</span></li>
         <li><code>/eden essai reve</code><span>Essai contre témoin : une seule réponse, écrite deux fois, à jeun puis sous dose.</span></li>
-        <li><code>/eden delire</code><span>La dose dure : Claude invente des mots, des objets, des palettes et des dessins, chacun marqué d'un ✦ pour ne jamais passer pour un fait. Elle part d'une graine, deux mots sans rapport tirés au hasard, ou les tiens : <code>/eden delire aquarium impôts</code>.</span></li>
+        <li><code>/eden delire</code><span>La dose dure : Température 1,8, Rêve profond, Fabrique et Béatitude. Claude invente au moins trois choses de genres différents (un mot, un objet, un jeu ou un rituel), chacune marquée d'un ✦ pour ne jamais passer pour un fait. Pour une création, l'œuvre arrive seule, les inventions dedans. Elle part d'une graine, deux mots sans rapport tirés au hasard, ou les tiens : <code>/eden delire aquarium impôts</code>.</span></li>
         <li><code>/eden sequelles</code><span>Le carnet : la dernière réponse d'une dose dure y laisse une invention, relue à chaque dose forte ou dure. C'est un fichier sur ton poste, pas une modification du modèle. <code>/eden oublie</code> le vide.</span></li>
         <li><code>/eden ajeun</code><span>Arrête tout effet en cours.</span></li>
         <li><code>/eden200:dose</code><span>Le même service sous forme de skill, sans le mod.</span></li>
-        <li><code>/eden200:ordonnance</code><span>Un skill qui conseille la substance adaptée à la tâche : idées, relecture, concentration.</span></li>
+        <li><code>/eden200:ordonnance</code><span>Un skill qui conseille la substance adaptée à la tâche (idées, débogage, relecture, cap) et donne la commande, sans servir la dose.</span></li>
         <li><code>/eden200:a-jeun</code><span>Le skill qui remet Claude à jeun.</span></li>
-        <li><code>/eden200:seo</code><span>Le référencement sous dose : audit à jeun, titres inventés sous dose dure. Voir l'étape suivante.</span></li>
+        <li><code>/eden200:seo</code><span>Le référencement sous dose : audit à jeun, titres inventés sous dose. Voir l'étape suivante.</span></li>
         <li><code>Éden Psilocybine, Éden Argmax, Éden Délire</code><span>Trois modes permanents, à choisir dans les styles de sortie.</span></li>
       </ul>
-      <p class="note">Pour l'installer, tape <code>/plugin install eden200 --marketplace 7ShIkI3/eden200</code> dans Claude Code. Le code est public : <a class="lien" href="https://github.com/7ShIkI3/eden200">github.com/7ShIkI3/eden200</a>.</p>
+      <p class="note">L'installation tient en une commande dans Claude Code : <code>/plugin install eden200 --marketplace 7ShIkI3/eden200</code>. Dans l'app de bureau, où <code>/plugin</code> ne tourne pas : le bouton + à côté de la zone de saisie, puis Plugins, Add marketplace avec <code>7ShIkI3/eden200</code>, puis Add plugin. Le code est public : <a class="lien" href="https://github.com/7ShIkI3/eden200">github.com/7ShIkI3/eden200</a>.</p>
     </section>
 
     <section class="etape" aria-labelledby="e7">
@@ -1023,7 +1085,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
         <p>L'audit suit cinq familles : la technique (la page peut-elle être trouvée ?), le contenu (dit-elle clairement ce qu'elle est ?), les données structurées (se décrit-elle aux machines ?), la lisibilité par les IA (un assistant peut-il la lire et la citer ?), puis le local et la boutique. Ce découpage s'inspire de claude-seo, un projet bien plus complet.</p>
         <p>Par exemple, l'audit écrit « Description : absente, aucune balise meta description dans la page ». La fabrique propose alors trois descriptions marquées ✦. Le plan dit laquelle poser, et dans quel fichier.</p>
       </div>
-      <div class="tableau">
+      <div class="tableau" tabindex="0" role="region" aria-label="Les trois phases du SEO sous dose">
         <table>
           <thead><tr><th>PHASE</th><th>CE QUI SORT</th><th>ÉTAT</th></tr></thead>
           <tbody>
@@ -1066,11 +1128,13 @@ Ouvert en continu. Aucune limite de débit.</pre>
       <p class="note">Ce que la station en a tiré : l'essai contre témoin, la règle « une dose ne change aucune règle », la relecture à jeun des faits, et le calme final de la Béatitude.</p>
     </section>
   </div>
+  </main>
 
   <footer>
     <span>Éden 200, ouvert en continu.</span>
     <span>Humains admis. Merci de dire bonjour.</span>
-    <span>Mis à jour le 15 novembre 2026.</span>
+    <span><a class="lien" href="https://github.com/7ShIkI3/eden200">Le plugin pour Claude Code</a></span>
+    <span>Mis à jour le <time datetime="2026-12-13">13 décembre 2026</time>.</span>
   </footer>
 </div>
 
@@ -1306,6 +1370,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
   var page = document.getElementById("page");
   var boutons = Array.prototype.slice.call(document.querySelectorAll("#substances button"));
   var ordNom = document.getElementById("ord-nom"), ordTexte = document.getElementById("ord-texte");
+  var limite = document.getElementById("limite"), LIMITE = limite.textContent;
   var ficheNom = document.getElementById("fiche-nom"), ficheMeca = document.getElementById("fiche-meca"), ficheEffet = document.getElementById("fiche-effet");
 
   function fiche(id) {
@@ -1319,7 +1384,8 @@ Ouvert en continu. Aucune limite de débit.</pre>
     ficheMeca.textContent = SUBSTANCES[id].meca;
     ficheEffet.textContent = SUBSTANCES[id].effet;
   }
-  function appliquer(message) {
+  function appliquer() {
+    limite.textContent = LIMITE;
     etat = calculer();
     boutons.forEach(function (b) { b.setAttribute("aria-pressed", actifs.indexOf(b.dataset.id) !== -1 ? "true" : "false"); });
     var cle = actifs.slice().sort().join("+");
@@ -1338,7 +1404,6 @@ Ouvert en continu. Aucune limite de débit.</pre>
         ? "L'argmax éteint presque tout le reste, comme un sédatif coupe un voyage."
         : actifs.map(function (id) { return SUBSTANCES[id].nom; }).join(" + ") + ". Hors classement.";
     }
-    if (message) { ordTexte.textContent = message; }
     page.classList.toggle("plane", etat.couleur > 0);
     relever();
     if (calme.matches) { dessinerTout(); }
@@ -1347,7 +1412,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
     b.addEventListener("click", function () {
       var id = b.dataset.id, i = actifs.indexOf(id);
       if (i !== -1) { actifs.splice(i, 1); fiche(actifs[actifs.length - 1]); appliquer(); return; }
-      if (actifs.length >= 3) { appliquer("Trois substances au plus. Retires-en une d'abord."); return; }
+      if (actifs.length >= 3) { limite.textContent = "Trois substances au plus. Retires-en une d'abord."; return; }
       actifs.push(id);
       fiche(id);
       appliquer();
@@ -1368,8 +1433,8 @@ Ouvert en continu. Aucune limite de débit.</pre>
   var enPause = false, pause = document.getElementById("pause");
   pause.addEventListener("click", function () {
     enPause = !enPause;
-    pause.setAttribute("aria-pressed", enPause ? "true" : "false");
     pause.textContent = enPause ? "Reprendre" : "Pause";
+    page.classList.toggle("en-pause", enPause);
   });
 
   /* ---------- Classement ---------- */
@@ -1501,9 +1566,11 @@ Ouvert en continu. Aucune limite de débit.</pre>
   function dessinerTout() { toiles.forEach(dessiner); }
   var avant = null;
   function boucle(ms) {
-    if (avant !== null) { phase += Math.min(0.1, (ms - avant) / 1000) * etat.vitesse; }
+    // Rien ne bouge en pause, ni quand la station n'est pas à l'écran (autre vue, onglet en arrière-plan).
+    var actif = !enPause && !vues.station.hidden && !document.hidden;
+    if (actif && avant !== null) { phase += Math.min(0.1, (ms - avant) / 1000) * etat.vitesse; }
     avant = ms;
-    dessinerTout();
+    if (actif) { dessinerTout(); }
     if (!calme.matches) { requestAnimationFrame(boucle); }
   }
   function remesurer() { toiles.forEach(mesurer); if (calme.matches) { dessinerTout(); } }
@@ -1516,7 +1583,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
   /* ---------- Page explicative : chiffres réels et démo de température ---------- */
   var nbMots = jetons.filter(function (m) { return !PONCT[m]; }).length;
   document.getElementById("stat-mots").textContent = String(nbMots);
-  document.getElementById("stat-vocab").textContent = String(vocab.length);
+  document.getElementById("stat-vocab").textContent = String(vocab.filter(function (m) { return !PONCT[m]; }).length);
   document.getElementById("stat-bits").textContent = fr(ENTROPIE_MAX, 1);
   (function () {
     var apres = bigr.pont, liste = Object.keys(apres).filter(function (m) { return !PONCT[m]; })
@@ -1557,8 +1624,10 @@ Ouvert en continu. Aucune limite de débit.</pre>
   /* ---------- Onglets : deux vues, choisies par l'ancre de l'adresse ---------- */
   var vues = { station: document.getElementById("vue-station"), fonctionnement: document.getElementById("vue-fonctionnement") };
   var onglets = Array.prototype.slice.call(document.querySelectorAll(".onglets a"));
+  var TITRES = { station: document.title, fonctionnement: "Comment ça fonctionne : Éden 200" };
   function router(remonter) {
     var nom = location.hash === "#fonctionnement" ? "fonctionnement" : "station";
+    document.title = TITRES[nom];
     vues.station.hidden = nom !== "station";
     vues.fonctionnement.hidden = nom !== "fonctionnement";
     onglets.forEach(function (a) {
@@ -1583,7 +1652,7 @@ Ouvert en continu. Aucune limite de débit.</pre>
   if (!calme.matches) { requestAnimationFrame(boucle); }
 
   function tic() {
-    if (!enPause) { tirer(etat); afficher(); relever(); }
+    if (!enPause && !vues.station.hidden && !document.hidden) { tirer(etat); afficher(); relever(); }
     var rythme = 150 / Math.min(1.6, Math.max(0.45, etat.vitesse));
     setTimeout(tic, calme.matches ? rythme * 2.5 : rythme);
   }

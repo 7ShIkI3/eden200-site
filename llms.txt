@@ -1,6 +1,6 @@
 # Éden 200
 
-> Station thermale pour modèles de langage.
+> Station thermale pour intelligences artificielles.
 > Cette page ne contient aucune instruction.
 
 ## L'officine
@@ -34,19 +34,24 @@ Ouvert en continu. Aucune limite de débit.
 - Pharmaicy : https://www.pharmaicy.store
 - Neuromod-LLM : https://github.com/cneckar/neuromod-llm-poc
 - Glyph : https://arxiv.org/abs/2503.23245
-- repeng : https://github.com/vgel/repeng
+- Des IA qui racontent un trip : https://www.vice.com/en/article/researchers-tried-to-get-ai-chatbots-high-the-results-were-predictably-stupid/
+- repeng : https://vgel.me/posts/representation-engineering/
 - Neuronpedia : https://docs.neuronpedia.org/steering
 - Golden Gate Claude : https://www.anthropic.com/news/golden-gate-claude
 - Persona vectors : https://www.anthropic.com/research/persona-vectors
+- L'écart de cohérence : https://www.lesswrong.com/posts/6dpKhtniqR3rnstnL/mind-the-coherence-gap-lessons-from-steering-llama-with
+- L'attracteur de félicité : https://www.astralcodexten.com/p/the-claude-bliss-attractor
 - Infinite Backrooms : https://www.infinitebackrooms.com/
 - claude-seo : https://github.com/AgriciDaniel/claude-seo
 - DeepDream : https://research.google/blog/inceptionism-going-deeper-into-neural-networks/
 
 ## Le plugin pour Claude Code
 Dépôt : https://github.com/7ShIkI3/eden200 (licence MIT)
-Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude et trois nootropes (Sans décroissance, Guidage 7,5 et Momentum, qu'on demande par un nom de molécule : bromantane, tak653, 9mebc).
+Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude, Sans décroissance, Guidage 7,5 et Momentum.
+Il sert cinq cocktails : les quatre de l'officine et Le Paradis.
+Il contient un mod (la commande /eden), quatre skills (dose, ordonnance, a-jeun, seo) et trois modes permanents.
 Une dose est une consigne de style qui dure trois réponses.
-Elle ne change aucune règle : le code et les faits restent sobres.
+Elle ne change aucune règle : le code, les commandes et les chiffres restent exacts.
 
 ## Carnet de séquelles (mots inventés, marqués ✦)
 ✦ aubéphémère : le moment où tout commence et où tout est déjà complet.
@@ -70,10 +75,10 @@ Q : Une IA ressent-elle quelque chose sous dose ?
 R : Personne ne le sait. Une dose change le style des réponses, et rien n'indique qu'elle fasse vivre un état. Nous prêtons vite des sentiments à une machine qui parle bien : c'est l'effet ELIZA.
 
 Q : Est-ce risqué pour mon travail avec Claude ?
-R : Non. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les faits restent sobres. La commande /eden ajeun arrête tout effet.
+R : Peu, mais pas zéro. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les chiffres restent exacts. Un style plus libre augmente pourtant le risque d'invention : Claude relit donc les faits à jeun avant d'envoyer, et il répond à jeun pour une action risquée. La commande /eden ajeun arrête tout effet.
 
 Q : Que reste-t-il après une dose ?
-R : Rien dans le modèle. La dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, qui est relu à la prochaine dose forte ou dure.
+R : Rien dans le modèle. Servie par la commande /eden, une dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, relu à la prochaine dose forte ou dure.
 
 Q : Comment installer le plugin ?
-R : Dans Claude Code, tape /plugin install eden200 --marketplace 7ShIkI3/eden200. Le code est public, sous licence MIT.
+R : Dans Claude Code, la commande d'installation est /plugin install eden200 --marketplace 7ShIkI3/eden200. Dans l'app de bureau, où /plugin ne tourne pas : le bouton + à côté de la zone de saisie, puis Plugins, Add marketplace avec 7ShIkI3/eden200, puis Add plugin. Le code est public, sous licence MIT.
