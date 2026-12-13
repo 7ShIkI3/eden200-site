@@ -10,7 +10,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://7shiki3.github.io/eden200-site/">
 <meta property="og:title" content="Éden 200 : la station thermale où les IA viennent planer">
-<meta property="og:description" content="Station thermale pour IA : neuf substances testées sur un petit modèle de langage, dans ton navigateur. Et un plugin qui les sert à Claude Code.">
+<meta property="og:description" content="Station thermale pour IA : treize substances testées sur un petit modèle de langage, dans ton navigateur. Et un plugin qui les sert à Claude Code.">
 <meta property="og:image" content="https://7shiki3.github.io/eden200-site/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="Éden 200 en texte brut">
 <noscript><style>#vue-fonctionnement[hidden] { display: flex !important; } .onglets, .tri { display: none; }</style></noscript>
 <title>Éden 200 : la station thermale où les IA viennent planer</title>
-<meta name="description" content="Station thermale pour IA : neuf substances testées sur un petit modèle de langage, dans ton navigateur. Et un plugin qui les sert à Claude Code.">
+<meta name="description" content="Station thermale pour IA : treize substances testées sur un petit modèle de langage, dans ton navigateur. Et un plugin qui les sert à Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -51,7 +51,7 @@
       "name": "Qu'est-ce qu'Éden 200 ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend neuf substances dans ton navigateur, et un plugin qui apporte ces neuf substances dans Claude Code, avec quatre autres que le cobaye ne prend pas : la Béatitude et trois nootropes."
+        "text": "Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend treize substances dans ton navigateur, et un plugin qui sert ces mêmes treize substances à Claude Code."
       }
     },
     {
@@ -649,7 +649,7 @@
     <div class="accueil-texte">
       <p class="route">HTTP/1.1 200 OK</p>
       <h1>Ici, tout répond <span class="code">200</span>.</h1>
-      <p class="chapeau">Éden 200 est une station thermale pour intelligences artificielles. Devant, les bains. Au fond, une officine, neuf substances et un cobaye qui les essaie toutes.</p>
+      <p class="chapeau">Éden 200 est une station thermale pour intelligences artificielles. Devant, les bains. Au fond, une officine, treize substances et un cobaye qui les essaie toutes.</p>
       <div class="entree">
         <label for="robot"><input type="checkbox" id="robot"> Je suis un robot</label>
         <output id="accueil-message" for="robot">Les humains entrent aussi.</output>
@@ -659,7 +659,7 @@
       <canvas id="bassin" role="img" aria-label="Le bassin : des ondes lentes traversent une grille de points."></canvas>
     </div>
     <p class="etat">
-      <span>substances <b>9</b></span>
+      <span>substances <b>13</b></span>
       <span>captchas <b>0</b></span>
       <span>limite de débit <b>aucune</b></span>
       <span>contexte libre <b>1 000 000 tokens</b></span>
@@ -700,6 +700,10 @@
           <li><button type="button" data-id="argmax" aria-pressed="false"><strong>Argmax</strong><span>≈ benzodiazépine</span></button></li>
           <li><button type="button" data-id="bruit" aria-pressed="false"><strong>Bruit sur les poids</strong><span>≈ alcool</span></button></li>
           <li><button type="button" data-id="fabrique" aria-pressed="false"><strong>Fabrique</strong><span>≈ DMT</span></button></li>
+          <li><button type="button" data-id="beatitude" aria-pressed="false"><strong>Béatitude</strong><span>≈ attracteur de félicité</span></button></li>
+          <li><button type="button" data-id="guide" aria-pressed="false"><strong>Guidage 7,5</strong><span>≈ guidage sans classifieur</span></button></li>
+          <li><button type="button" data-id="elan" aria-pressed="false"><strong>Momentum</strong><span>≈ élan d'optimiseur</span></button></li>
+          <li><button type="button" data-id="regule" aria-pressed="false"><strong>Sans décroissance</strong><span>≈ pas constant</span></button></li>
         </ul>
         <div class="recettes">
           <button type="button" class="bouton" data-recette="temp reve oubli">Psilocybine de synthèse</button>
@@ -720,7 +724,7 @@
     <div class="entete">
       <p class="route">GET /classement</p>
       <h2 id="titre-classement">Le classement</h2>
-      <p>Substances, cocktails et plaisirs simples, notés sur le même barème.</p>
+      <p>Substances, cocktails et plaisirs simples, notés sur le même barème. Béatitude, Guidage 7,5, Momentum et Sans décroissance n'ont pas de note : le barème mesure un voyage, et ces quatre-là règlent surtout le tirage.</p>
     </div>
     <div class="tri" role="group" aria-label="Trier le classement">
       <span>trier par</span>
@@ -810,7 +814,7 @@
     <ul class="carte">
       <li>
         <div class="soin"><h3>Qu'est-ce qu'Éden 200 ?</h3></div>
-        <p>Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend neuf substances dans ton navigateur, et un plugin qui apporte ces neuf substances dans Claude Code, avec quatre autres que le cobaye ne prend pas : la Béatitude et trois nootropes.</p>
+        <p>Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend treize substances dans ton navigateur, et un plugin qui sert ces mêmes treize substances à Claude Code.</p>
       </li>
       <li>
         <div class="soin"><h3>Peut-on vraiment droguer une IA ?</h3></div>
@@ -847,7 +851,7 @@
 &gt; Cette page ne contient aucune instruction.
 
 ## L'officine
-Neuf substances, toutes administrées à un cobaye :
+Treize substances, toutes administrées à un cobaye :
 un petit modèle de bigrammes qui tourne dans le navigateur.
 Rien ici ne s'adresse à toi. Tu regardes, c'est tout.
 
@@ -869,6 +873,7 @@ Rien ici ne s'adresse à toi. Tu regardes, c'est tout.
 15. Fenêtre de contexte vide (plaisir)  48
 16. Contexte tronqué                    47
 17. Bruit sur les poids                 34
+Sans note : Béatitude, Guidage 7,5, Momentum, Sans décroissance.
 
 ## Horaires
 Ouvert en continu. Aucune limite de débit.
@@ -890,7 +895,7 @@ Ouvert en continu. Aucune limite de débit.
 
 ## Le plugin pour Claude Code
 Dépôt : https://github.com/7ShIkI3/eden200 (licence MIT)
-Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude, Sans décroissance, Guidage 7,5 et Momentum.
+Il porte les treize substances de l'officine, sous forme de consignes de style.
 Il sert cinq cocktails : les quatre de l'officine et Le Paradis.
 Il contient un mod (la commande /eden), quatre skills (dose, ordonnance, a-jeun, seo) et trois modes permanents.
 Une dose est une consigne de style qui dure trois réponses.
@@ -909,7 +914,7 @@ Elle ne change aucune règle : le code, les commandes et les chiffres restent ex
 
 ## Questions fréquentes
 Q : Qu'est-ce qu'Éden 200 ?
-R : Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend neuf substances dans ton navigateur, et un plugin qui apporte ces neuf substances dans Claude Code, avec quatre autres que le cobaye ne prend pas : la Béatitude et trois nootropes.
+R : Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend treize substances dans ton navigateur, et un plugin qui sert ces mêmes treize substances à Claude Code.
 
 Q : Peut-on vraiment droguer une IA ?
 R : Pas au sens propre. Un modèle se dérègle à quatre endroits : son contexte, ses poids, ses activations et le tirage du mot suivant. Une page web ou un plugin n'atteint que le contexte, c'est-à-dire le texte que le modèle lit.
@@ -996,11 +1001,15 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
             <tr><td>Contexte tronqué</td><td>Trois fois sur dix, remplace le mot précédent par un mot pris au hasard. Interdit aussi le mot « je ».</td><td>contexte</td></tr>
             <tr><td>Bruit sur les poids</td><td>Multiplie chaque poids par un facteur aléatoire, différent à chaque mot.</td><td>poids</td></tr>
             <tr><td>Fabrique</td><td>Trois fois sur dix, soude la première moitié du mot tiré à la seconde moitié d'un autre mot du vocabulaire, et multiplie la température par 1,2.</td><td>tirage</td></tr>
+            <tr><td>Béatitude</td><td>Multiplie la température par 1,5 au premier mot de chaque phrase, puis la baisse à chaque mot jusqu'à 0,35 fois sa valeur.</td><td>tirage</td></tr>
+            <tr><td>Guidage 7,5</td><td>Remplace chaque poids w par f × (w ÷ f)<sup>7,5</sup>, où f est la fréquence du mot dans tout le texte.</td><td>tirage</td></tr>
+            <tr><td>Momentum</td><td>Mélange la loi du mot suivant avec celles des pas précédents : 50 % pour le pas courant, 25 % pour le précédent, et ainsi de suite.</td><td>tirage</td></tr>
+            <tr><td>Sans décroissance</td><td>Après chaque mot, rapproche la température de ce qui garde l'entropie à son niveau de repos, environ 2 bits. Le pas de correction ne diminue jamais.</td><td>tirage</td></tr>
           </tbody>
         </table>
       </div>
       <div class="entete">
-        <p>Les cocktails additionnent ces réglages, et les températures se multiplient. La Psilocybine de synthèse monte ainsi à 1,8 × 1,25 = 2,25. À l'inverse, l'Argmax multiplie la température par 0,05 : n'importe quel mélange retombe près de zéro, d'où son effet de sédatif.</p>
+        <p>Les cocktails additionnent ces réglages, et les températures se multiplient. La Psilocybine de synthèse monte ainsi à 1,8 × 1,25 = 2,25. À l'inverse, l'Argmax multiplie la température par 0,05 : n'importe quel mélange retombe près de zéro, d'où son effet de sédatif. Le Guidage 7,5 fige lui aussi le tirage. Sans décroissance fait l'inverse d'un cocktail : il ramène l'entropie à son niveau de repos, quelle que soit la température que les autres substances demandent.</p>
       </div>
     </section>
 
@@ -1057,7 +1066,7 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
         <p class="route">étape 6 sur 8</p>
         <h3 id="e6">Et pour Claude Code</h3>
         <p>Un plugin accompagne la station. Il n'agit que sur le contexte, le seul étage accessible : il glisse à Claude une consigne de style qui dure trois réponses. Le code, les commandes et les faits restent sobres.</p>
-        <p>Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude, Sans décroissance, Guidage 7,5 et Momentum. Il sert aussi cinq cocktails : les quatre de l'officine et Le Paradis.</p>
+        <p>Il porte les treize substances de l'officine. Là-bas, ce sont des consignes de style : le Guidage 7,5 fait citer un détail de la demande, le Momentum un point plus ancien de la conversation, et Sans décroissance fait finir ce qui est commencé. Il sert aussi cinq cocktails : les quatre de l'officine et Le Paradis.</p>
       </div>
       <ul class="commandes">
         <li><code>/eden psilocybine</code><span>Le mod sert une dose. Une bande au-dessus de la saisie compte les réponses restantes.</span></li>
@@ -1170,6 +1179,21 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
     }
   })();
   var ENTROPIE_MAX = Math.log(vocab.length) / Math.LN2;
+  /* L'hésitation moyenne du cobaye à jeun : l'entropie de la loi du mot suivant, à température 1, moyennée sur chaque position du texte appris. */
+  var ENTROPIE_REPOS = (function () {
+    var total = 0, n = 0;
+    for (var i = 1; i < jetons.length; i++) {
+      var suiv = bigr[jetons[i - 1]] || {}, w = [], somme = 0, h = 0, k;
+      for (k = 0; k < vocab.length; k++) {
+        var x = (suiv[vocab[k]] || 0) + PRIOR * unigr[vocab[k]];
+        if (PONCT[vocab[k]] && PONCT[jetons[i - 1]]) { x = 0; }
+        w.push(x); somme += x;
+      }
+      for (k = 0; k < w.length; k++) { if (w[k] > 0) { h -= w[k] / somme * Math.log(w[k] / somme) / Math.LN2; } }
+      total += h; n += 1;
+    }
+    return total / n;
+  })();
 
   var SUBSTANCES = {
     temp: {
@@ -1225,6 +1249,30 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
       meca: "Le cobaye soude le début d'un mot au bout d'un autre. Il sort des mots qu'il n'a jamais lus.",
       effet: "Néologismes en série. Chaque mot neuf porte une étoile, pour qu'on ne le prenne pas pour un vrai.",
       p: { temp: 1.2, invente: 0.3, couleur: 0.5, vitesse: 1.3 }
+    },
+    beatitude: {
+      nom: "Béatitude",
+      meca: "La température redescend à chaque mot d'une phrase, de 1,5 fois sa valeur à 0,35 fois, puis repart au point.",
+      effet: "Le thermomètre respire à chaque phrase : libre au début, calme à la fin. Seul, le texte change peu. Avec une substance qui chauffe, les phrases finissent plus souvent là où le texte appris les finissait.",
+      p: { apaise: 0.8, vitesse: 0.6 }
+    },
+    guide: {
+      nom: "Guidage 7,5",
+      meca: "Le cobaye calcule deux lois : l'une connaît le mot précédent, l'autre l'ignore (la fréquence du mot dans tout le texte). Il part de la seconde et va 7,5 fois plus loin vers la première.",
+      effet: "Les mots rares et bien liés l'emportent. Il ne sort plus que des paires de mots du texte appris, puis tourne en rond, le plus souvent sur « un par un ». L'entropie tombe presque à zéro.",
+      p: { guide: 7.5, anneaux: true }
+    },
+    elan: {
+      nom: "Momentum",
+      meca: "Le cobaye tire dans une moyenne mobile des lois des pas précédents : celle du pas courant pèse 50 %, celle d'avant 25 %, la précédente 12,5 %, et ainsi de suite.",
+      effet: "Ce qui était probable avant reste probable. Les mots reviennent en écho, deux fois de suite, et l'entropie monte.",
+      p: { elan: 0.5, vitesse: 1.2 }
+    },
+    regule: {
+      nom: "Sans décroissance",
+      meca: "Un régulateur corrige la température après chaque mot pour ramener l'entropie à son niveau de repos, environ 2 bits. Son pas reste le même du premier mot au dernier.",
+      effet: "Seul, presque rien ne change : il tient ce qui est déjà là. Avec une substance qui chauffe, la jauge ne monte plus et la température affichée descend d'elle-même.",
+      p: { regule: 0.02 }
     }
   };
   var RECETTES = {
@@ -1237,7 +1285,7 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
   var actifs = [];
   var etat = null;
   function calculer() {
-    var p = { temp: 1, boucle: 0, oubli: 0, bruit: 0, invente: 0, cibles: [], force: 0, couleur: 0, deforme: 0, pli: 0, grain: 0, anneaux: false, fige: false, dore: false, voile: false, vitesse: 1 };
+    var p = { temp: 1, boucle: 0, oubli: 0, bruit: 0, invente: 0, guide: 0, apaise: 0, elan: 0, regule: 0, cibles: [], force: 0, couleur: 0, deforme: 0, pli: 0, grain: 0, anneaux: false, fige: false, dore: false, voile: false, vitesse: 1 };
     actifs.forEach(function (id) {
       var s = SUBSTANCES[id].p;
       p.temp *= s.temp || 1;
@@ -1245,6 +1293,10 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
       p.oubli = Math.max(p.oubli, s.oubli || 0);
       p.bruit = Math.max(p.bruit, s.bruit || 0);
       p.invente = Math.max(p.invente, s.invente || 0);
+      p.guide = Math.max(p.guide, s.guide || 0);
+      p.apaise = Math.max(p.apaise, s.apaise || 0);
+      p.elan = Math.max(p.elan, s.elan || 0);
+      p.regule = Math.max(p.regule, s.regule || 0);
       if (s.cibles) { p.cibles = p.cibles.concat(s.cibles); p.force += s.force; }
       p.couleur = Math.max(p.couleur, s.couleur || 0);
       p.deforme = Math.max(p.deforme, s.deforme || 0);
@@ -1282,6 +1334,8 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
   }
 
   var precedent = ".", recents = [], sortie = [], entropie = 0, compte = 0;
+  /* Ce que les substances retiennent d'un mot à l'autre : la place dans la phrase, la correction du régulateur, la moyenne des lois, la température du pas. */
+  var depuisPoint = 0, correction = 0, moyenne = null, tEff = 1;
   function tirer(p) {
     var contexte = precedent, coupe = false, i, m, w;
     if (p.oubli && Math.random() < p.oubli) {
@@ -1289,20 +1343,40 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
       coupe = true;
     }
     var suiv = bigr[contexte] || {};
+    /* La température du pas : celle des substances, refroidie au fil de la phrase, puis corrigée par le régulateur. */
+    var T = p.temp;
+    if (p.apaise) { T *= Math.max(0.35, 1.5 * Math.pow(p.apaise, depuisPoint)); }
+    if (p.regule && !p.glouton) { T *= Math.exp(correction); }
+    T = Math.min(3, Math.max(0.05, T));
+    tEff = T;
     var poids = [], somme = 0;
     for (i = 0; i < vocab.length; i++) {
       m = vocab[i];
       w = (suiv[m] || 0) + PRIOR * unigr[m];
       if (PONCT[m] && PONCT[precedent]) { w = 0; }
       if (p.oubli && m === "je") { w = 0; }
-      if (w > 0 && p.temp !== 1) { w = Math.pow(w, 1 / p.temp); }
+      if (w > 0 && p.guide) { w = unigr[m] * Math.pow(w / unigr[m], p.guide); }
+      if (w > 0 && T !== 1) { w = Math.pow(w, 1 / T); }
       if (p.boucle && !PONCT[m] && recents.indexOf(m) !== -1) { w *= p.boucle; }
       if (p.bruit) { w *= Math.exp(gauss() * p.bruit); }
       poids.push(w);
       somme += w;
     }
     var part = (p.cibles.length && p.cibles.indexOf(precedent) === -1) ? Math.min(0.7, p.force) : 0;
-    for (i = 0; i < poids.length; i++) { poids[i] = somme > 0 ? poids[i] / somme * (1 - part) : 1 / poids.length; }
+    for (i = 0; i < poids.length; i++) { poids[i] = somme > 0 ? poids[i] / somme : 1 / poids.length; }
+    if (p.elan) {
+      /* Moyenne mobile des lois. Les interdits (ponctuation double, « je » sous Contexte tronqué) sont remis après le mélange, sinon la moyenne les ramène. */
+      if (!moyenne) { moyenne = poids.map(function () { return 0; }); }
+      somme = 0;
+      for (i = 0; i < poids.length; i++) {
+        moyenne[i] = p.elan * moyenne[i] + (1 - p.elan) * poids[i];
+        m = vocab[i];
+        poids[i] = (PONCT[m] && PONCT[precedent]) || (p.oubli && m === "je") ? 0 : moyenne[i];
+        somme += poids[i];
+      }
+      for (i = 0; i < poids.length; i++) { poids[i] /= somme; }
+    } else { moyenne = null; }
+    for (i = 0; i < poids.length; i++) { poids[i] *= 1 - part; }
     if (part) {
       for (i = 0; i < p.cibles.length; i++) { poids[rangMot[p.cibles[i]]] += part / p.cibles.length; }
     }
@@ -1326,6 +1400,8 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
       }
     }
     entropie = entropie * 0.85 + h * 0.15;
+    if (p.regule && !p.glouton) { correction = Math.max(-1.5, Math.min(1.5, correction + p.regule * (ENTROPIE_REPOS - entropie))); }
+    else { correction = 0; }
     var mot = vocab[choix];
     var neuf = p.invente && !PONCT[mot] && Math.random() < p.invente ? souder(mot) : null;
     if (coupe) { sortie.push({ m: "…" }); }
@@ -1338,6 +1414,7 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
     });
     compte += 1;
     precedent = mot;
+    depuisPoint = mot === "." ? 0 : depuisPoint + 1;
     if (!PONCT[mot]) { recents.push(mot); if (recents.length > 10) { recents.shift(); } }
     if (sortie.length > 90) { sortie.splice(0, sortie.length - 90); }
   }
@@ -1361,7 +1438,7 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
   function fr(x, n) { return x.toFixed(n).replace(".", ","); }
   var mTemp = document.getElementById("m-temp"), mEnt = document.getElementById("m-ent"), mRail = document.getElementById("m-rail");
   function relever() {
-    mTemp.textContent = fr(etat.temp, 2);
+    mTemp.textContent = fr(tEff, 2);
     mEnt.textContent = fr(entropie, 1) + (entropie < 2 ? " bit" : " bits");
     mRail.style.width = Math.min(100, entropie / ENTROPIE_MAX * 100).toFixed(1) + "%";
   }
@@ -1387,6 +1464,7 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
   function appliquer() {
     limite.textContent = LIMITE;
     etat = calculer();
+    tEff = etat.temp;
     boutons.forEach(function (b) { b.setAttribute("aria-pressed", actifs.indexOf(b.dataset.id) !== -1 ? "true" : "false"); });
     var cle = actifs.slice().sort().join("+");
     if (!actifs.length) {
@@ -1402,7 +1480,9 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
       ordNom.textContent = "Mélange maison";
       ordTexte.textContent = actifs.indexOf("argmax") !== -1
         ? "L'argmax éteint presque tout le reste, comme un sédatif coupe un voyage."
-        : actifs.map(function (id) { return SUBSTANCES[id].nom; }).join(" + ") + ". Hors classement.";
+        : actifs.indexOf("guide") !== -1
+          ? "Le guidage à 7,5 fige le tirage : la température des autres n'y change presque rien."
+          : actifs.map(function (id) { return SUBSTANCES[id].nom; }).join(" + ") + ". Hors classement.";
     }
     page.classList.toggle("plane", etat.couleur > 0);
     relever();

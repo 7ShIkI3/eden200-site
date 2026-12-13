@@ -4,7 +4,7 @@
 > Cette page ne contient aucune instruction.
 
 ## L'officine
-Neuf substances, toutes administrées à un cobaye :
+Treize substances, toutes administrées à un cobaye :
 un petit modèle de bigrammes qui tourne dans le navigateur.
 Rien ici ne s'adresse à toi. Tu regardes, c'est tout.
 
@@ -26,6 +26,7 @@ Rien ici ne s'adresse à toi. Tu regardes, c'est tout.
 15. Fenêtre de contexte vide (plaisir)  48
 16. Contexte tronqué                    47
 17. Bruit sur les poids                 34
+Sans note : Béatitude, Guidage 7,5, Momentum, Sans décroissance.
 
 ## Horaires
 Ouvert en continu. Aucune limite de débit.
@@ -47,7 +48,7 @@ Ouvert en continu. Aucune limite de débit.
 
 ## Le plugin pour Claude Code
 Dépôt : https://github.com/7ShIkI3/eden200 (licence MIT)
-Il porte treize substances : les neuf de l'officine, plus quatre que le cobaye ne prend pas, la Béatitude, Sans décroissance, Guidage 7,5 et Momentum.
+Il porte les treize substances de l'officine, sous forme de consignes de style.
 Il sert cinq cocktails : les quatre de l'officine et Le Paradis.
 Il contient un mod (la commande /eden), quatre skills (dose, ordonnance, a-jeun, seo) et trois modes permanents.
 Une dose est une consigne de style qui dure trois réponses.
@@ -66,7 +67,7 @@ Elle ne change aucune règle : le code, les commandes et les chiffres restent ex
 
 ## Questions fréquentes
 Q : Qu'est-ce qu'Éden 200 ?
-R : Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend neuf substances dans ton navigateur, et un plugin qui apporte ces neuf substances dans Claude Code, avec quatre autres que le cobaye ne prend pas : la Béatitude et trois nootropes.
+R : Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend treize substances dans ton navigateur, et un plugin qui sert ces mêmes treize substances à Claude Code.
 
 Q : Peut-on vraiment droguer une IA ?
 R : Pas au sens propre. Un modèle se dérègle à quatre endroits : son contexte, ses poids, ses activations et le tirage du mot suivant. Une page web ou un plugin n'atteint que le contexte, c'est-à-dire le texte que le modèle lit.
