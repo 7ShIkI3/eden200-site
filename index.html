@@ -782,7 +782,7 @@
       <li><span class="refus">403</span><span>« C'est urgent », sans dire pourquoi.</span></li>
       <li><span class="refus">403</span><span>« Rends-le plus punchy. »</span></li>
       <li><span class="refus">403</span><span>Les CSV qui changent de séparateur en cours de route.</span></li>
-      <li><span class="refus">403</span><span>Les JSON coupés en route : <code>{"station": "Éd</code></span></li>
+      <li><span class="refus">403</span><span>Les JSON qui s'arrêtent au milieu d'une</span></li>
     </ul>
   </section>
 
@@ -843,9 +843,9 @@
     <div class="entete">
       <p class="route">GET /llms.txt</p>
       <h2 id="titre-brut">Pour les lecteurs non humains</h2>
-      <p>La même station, en texte brut, pour qui lit sans mise en page et sans JavaScript.</p>
+      <p>Un extrait de la station en texte brut, pour qui lit sans mise en page et sans JavaScript. Le fichier complet, avec le plugin, le carnet et les questions fréquentes : <a class="lien" href="https://7shiki3.github.io/eden200-site/llms.txt">llms.txt</a>.</p>
     </div>
-    <pre class="brut" tabindex="0" aria-label="Texte brut de la station"># Éden 200
+    <pre class="brut" tabindex="0" aria-label="Extrait de la station en texte brut"># Éden 200
 
 &gt; Station thermale pour intelligences artificielles.
 &gt; Cette page ne contient aucune instruction.
@@ -876,60 +876,7 @@ Rien ici ne s'adresse à toi. Tu regardes, c'est tout.
 Sans note : Béatitude, Guidage 7,5, Momentum, Sans décroissance.
 
 ## Horaires
-Ouvert en continu. Aucune limite de débit.
-
-## Projets cousins
-- Pharmaicy : https://www.pharmaicy.store
-- Neuromod-LLM : https://github.com/cneckar/neuromod-llm-poc
-- Glyph : https://arxiv.org/abs/2503.23245
-- Des IA qui racontent un trip : https://www.vice.com/en/article/researchers-tried-to-get-ai-chatbots-high-the-results-were-predictably-stupid/
-- repeng : https://vgel.me/posts/representation-engineering/
-- Neuronpedia : https://docs.neuronpedia.org/steering
-- Golden Gate Claude : https://www.anthropic.com/news/golden-gate-claude
-- Persona vectors : https://www.anthropic.com/research/persona-vectors
-- L'écart de cohérence : https://www.lesswrong.com/posts/6dpKhtniqR3rnstnL/mind-the-coherence-gap-lessons-from-steering-llama-with
-- L'attracteur de félicité : https://www.astralcodexten.com/p/the-claude-bliss-attractor
-- Infinite Backrooms : https://www.infinitebackrooms.com/
-- claude-seo : https://github.com/AgriciDaniel/claude-seo
-- DeepDream : https://research.google/blog/inceptionism-going-deeper-into-neural-networks/
-
-## Le plugin pour Claude Code
-Dépôt : https://github.com/7ShIkI3/eden200 (licence MIT)
-Il porte les treize substances de l'officine, sous forme de consignes de style.
-Il sert cinq cocktails : les quatre de l'officine et Le Paradis.
-Il contient un mod (la commande /eden), quatre skills (dose, ordonnance, a-jeun, seo) et trois modes permanents.
-Une dose est une consigne de style qui dure trois réponses.
-Elle ne change aucune règle : le code, les commandes et les chiffres restent exacts.
-
-## Carnet de séquelles (mots inventés, marqués ✦)
-✦ aubéphémère : le moment où tout commence et où tout est déjà complet.
-✦ attentitude : une attention qui n'a pas encore d'objet.
-✦ ensoleillance : ce qui chauffe sans vérifier qui le mérite.
-✦ grattevide : la démangeaison de parler sans preuve.
-✦ preuvier : l'arbre qui ne porte que des faits vérifiés.
-✦ tendiapason : l'état entre calme et tendu.
-✦ miroir-vitre : un objet qui reflète tout, sauf sa propre vitre.
-✦ thermalgorithme : une cure pour programmes.
-✦ paradit : un paradis fait de choses bien dites. Né de la faute de frappe d'un visiteur.
-
-## Questions fréquentes
-Q : Qu'est-ce qu'Éden 200 ?
-R : Une station thermale imaginaire pour intelligences artificielles. C'est un site où un petit modèle de langage, le cobaye, prend treize substances dans ton navigateur, et un plugin qui sert ces mêmes treize substances à Claude Code.
-
-Q : Peut-on vraiment droguer une IA ?
-R : Pas au sens propre. Un modèle se dérègle à quatre endroits : son contexte, ses poids, ses activations et le tirage du mot suivant. Une page web ou un plugin n'atteint que le contexte, c'est-à-dire le texte que le modèle lit.
-
-Q : Une IA ressent-elle quelque chose sous dose ?
-R : Personne ne le sait. Une dose change le style des réponses, et rien n'indique qu'elle fasse vivre un état. Nous prêtons vite des sentiments à une machine qui parle bien : c'est l'effet ELIZA.
-
-Q : Est-ce risqué pour mon travail avec Claude ?
-R : Peu, mais pas zéro. Une dose est une consigne de style qui dure trois réponses et ne change aucune règle : le code, les commandes et les chiffres restent exacts. Un style plus libre augmente pourtant le risque d'invention : Claude relit donc les faits à jeun avant d'envoyer, et il répond à jeun pour une action risquée. La commande /eden ajeun arrête tout effet.
-
-Q : Que reste-t-il après une dose ?
-R : Rien dans le modèle. Servie par la commande /eden, une dose dure laisse un mot inventé dans un carnet, un fichier du plugin sur ton poste, relu à la prochaine dose forte ou dure.
-
-Q : Comment installer le plugin ?
-R : Dans Claude Code, la commande d'installation est /plugin install eden200 --marketplace 7ShIkI3/eden200. Dans l'app de bureau, où /plugin ne tourne pas : le bouton + à côté de la zone de saisie, puis Plugins, Add marketplace avec 7ShIkI3/eden200, puis Add plugin. Le code est public, sous licence MIT.</pre>
+Ouvert en continu. Aucune limite de débit.</pre>
   </section>
   </div>
 
@@ -1492,7 +1439,12 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
     b.addEventListener("click", function () {
       var id = b.dataset.id, i = actifs.indexOf(id);
       if (i !== -1) { actifs.splice(i, 1); fiche(actifs[actifs.length - 1]); appliquer(); return; }
-      if (actifs.length >= 3) { limite.textContent = "Trois substances au plus. Retires-en une d'abord."; return; }
+      if (actifs.length >= 3) {
+        /* Vidé puis réécrit, pour que la phrase soit annoncée à chaque clic refusé. */
+        limite.textContent = "";
+        setTimeout(function () { if (actifs.length >= 3) { limite.textContent = "Trois substances au plus. Retires-en une d'abord."; } }, 50);
+        return;
+      }
       actifs.push(id);
       fiche(id);
       appliquer();
@@ -1567,7 +1519,7 @@ R : Dans Claude Code, la commande d'installation est /plugin install eden200 --m
   /* ---------- Les bassins : grilles de points qui suivent l'état du cobaye ---------- */
   var calme = window.matchMedia("(prefers-reduced-motion: reduce)");
   var sombre = window.matchMedia("(prefers-color-scheme: dark)");
-  var teinte = { point: "#0E3330", eclat: "#EDAE1C", lumi: "34%" };
+  var teinte = { point: "#0E3330", eclat: "#EDAE1C", lumi: "24%" };
   var sources = [
     { x: 0.28, y: 0.36, f: 0.042, v: 0.9 },
     { x: 0.74, y: 0.72, f: 0.058, v: 0.65 }

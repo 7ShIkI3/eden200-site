@@ -22,7 +22,7 @@ Il ne dit rien non plus d'une vraie molécule : ni effet, ni dosage, ni usage.
 ## Les fichiers
 
 - `index.html` : toute la page, sans dépendance à installer. Les polices viennent de Google Fonts, et la page se lit sans elles.
-- `llms.txt` : la même station en texte brut, pour les lecteurs non humains. Le bloc « texte brut » de la page en est la copie exacte.
+- `llms.txt` : la même station en texte brut, pour les lecteurs non humains. Le bloc « texte brut » de la page en reprend le début, mot pour mot.
 - `sitemap.xml` : le plan du site, une seule adresse.
 - `icone.png`, `partage.png` : l'icône et l'image de partage.
 
